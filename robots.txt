@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://03alamine.github.io/sitemap.xml

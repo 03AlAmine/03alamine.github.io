@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="v-fieldnotes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Verification Notes: Selfie, ID and Face Match Checks</title>
+<meta name="description" content="Personal field notes on FaceOnLive (faceonlive.com): how selfie and ID document checks, liveness and face match work, and where they still fail.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="03AlAmine">
+<link rel="canonical" href="https://03alamine.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="Identity Verification Notes: Selfie, ID and Face Match Checks">
+<meta property="og:description" content="Personal field notes on FaceOnLive (faceonlive.com): how selfie and ID document checks, liveness and face match work, and where they still fail.">
+<meta property="og:url" content="https://03alamine.github.io/">
+<meta property="og:image" content="/assets/og-index.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://03alamine.github.io/#site", "name": "FaceOnLive notes", "url": "https://03alamine.github.io/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this remove the need for manual review?", "acceptedAnswer": {"@type": "Answer", "text": "No. Glare, old documents, bad lighting and twins can all produce results that need a person to look. I would use the automatic check as a first pass and route doubtful cases to a reviewer."}}, {"@type": "Question", "name": "Is sanctions screening part of it?", "acceptedAnswer": {"@type": "Answer", "text": "The description lists AML, PEP and sanctions screening as part of onboarding. I would still confirm exactly which lists are covered before relying on it."}}]}, {"@type": "SoftwareApplication", "name": "FaceOnLive", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "url": "https://faceonlive.com", "description": "Personal field notes on FaceOnLive (faceonlive.com): how selfie and ID document checks, liveness and face match work, and where they still fail.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/" aria-current="page">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>What I Learned Testing a Selfie and ID Check Flow</h1>
+<p class="lead">Anyone onboarding customers online has to answer one question: is this person who they say they are? A form field can't answer it, and a tired human reviewing every upload doesn't scale. These are my notes on one tool that tries to handle the first pass.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=03AlAmine">Read the FaceOnLive details</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Written as personal notes, not a sales brief</li><li>Weak spots listed next to the strengths</li><li>No numbers here that I could not back up</li></ul>
+</div></div>
+<main id="main"><section class="block"><div class="wrap"><h2 id="s0">The basic flow, as I understand it</h2><p>The user takes a selfie and photographs an ID document. The tool reads the document, checks that it looks genuine, and compares the face on it with the selfie.</p><p>That is the whole idea. Most of the work is in the details of each step.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Documents it handles</h2><p>The supported list covers the usual ones. I wrote it down so I would stop guessing.</p><ul><li>Passport</li><li>National ID card</li><li>Driver licence</li><li>Residence permit</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s2">Liveness and face match</h2><p>Liveness is the part that decides whether a real person is in front of the camera. A printed photo or a screen replay should be rejected here.</p><p>Face match is a separate step. It asks whether the selfie and the portrait on the document look like the same person.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Where it struggles</h2><p>The weak spots are the ones you would expect, and I would rather note them than hide them. This is why I keep manual review in the process instead of trusting every automatic result.</p><ul><li>Very old documents</li><li>Glare on the document or a cropped photo</li><li>Poor lighting</li><li>Identical twins</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s4">Where it fits, and where to look</h2><p>It is delivered as an API or SDK for web and mobile apps. Screening against AML, PEP and sanctions lists can be part of the same onboarding. The buyers I would expect are fintech, crypto, marketplaces, gaming, telecom and HR teams.</p><p>If you want to read the vendor's own description, it is here: <a href="https://faceonlive.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=03AlAmine." rel="noopener">https://faceonlive.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=03AlAmine.</a> Treat it as the source for product claims and treat this page as my notes.</p></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Does this remove the need for manual review?</summary><p>No. Glare, old documents, bad lighting and twins can all produce results that need a person to look. I would use the automatic check as a first pass and route doubtful cases to a reviewer.</p></details><details><summary>Is sanctions screening part of it?</summary><p>The description lists AML, PEP and sanctions screening as part of onboarding. I would still confirm exactly which lists are covered before relying on it.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by 03AlAmine. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="v-fieldnotes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Verification Checklist: Field Notes on FaceOnLive KYC</title>
+<meta name="description" content="A working checklist for remote ID verification: document capture, liveness, face match, AML screening and when to send a case to manual review.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="03AlAmine">
+<link rel="canonical" href="https://03alamine.github.io/checklist/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="Identity Verification Checklist: Field Notes on FaceOnLive KYC">
+<meta property="og:description" content="A working checklist for remote ID verification: document capture, liveness, face match, AML screening and when to send a case to manual review.">
+<meta property="og:url" content="https://03alamine.github.io/checklist/">
+<meta property="og:image" content="/assets/og-checklist.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://03alamine.github.io/#site", "name": "FaceOnLive notes", "url": "https://03alamine.github.io/checklist/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "Checklist", "item": "/checklist/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which problems should go to manual review?", "acceptedAnswer": {"@type": "Answer", "text": "Send cases with very old documents, glare or cropped photos that survived a retake, poor lighting, or a face match that is close to your threshold. Possible identical twins also belong there."}}, {"@type": "Question", "name": "Is a face match enough on its own?", "acceptedAnswer": {"@type": "Answer", "text": "No. The match only compares two images, so you also need liveness to confirm a real person is present, plus a check that the document itself is valid and readable."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/">How it works</a><a href="/checklist/" aria-current="page">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>Remote ID Verification Checklist: What We Check Before Approving Anyone</h1>
+<p class="lead">These are working notes on how a selfie-plus-document check holds up in practice, written for teams adding KYC to an app. Use them as a list to tick through before you go live and again when approval quality drifts.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=03AlAmine">Review the verification flow</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Selfie and ID document are matched and checked in a single flow</li><li>Liveness checks reject a photo of a photo or a screen replay</li><li>AML, PEP and sanctions screening sits inside the same onboarding step</li></ul>
+</div></div>
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">Start with the capture, not the model</a></li><li><a href="#s1">Liveness and face match are separate questions</a></li><li><a href="#s2">Screening, review and where to look next</a></li></ol></nav><h2>Before you trust a result</h2><ul class="check"><li>Confirm the document type is one you accept: passport, national ID, driver licence or residence permit.</li><li>Check the document is whole in frame, with all four corners visible.</li><li>Look for glare over the portrait or the text and ask for a retake if you find it.</li><li>Reject blurred captures where the name or number is hard to read.</li><li>Check the document is not expired and not obviously very old or worn.</li><li>Make sure the selfie is taken in even light, with the face unobscured.</li><li>Run liveness so a printed photo or a screen replay fails.</li><li>Compare the selfie against the portrait printed on the document.</li><li>Cross-check the data read from the document against what the user typed in.</li><li>Run AML, PEP and sanctions screening before the account is opened.</li><li>Send low-confidence results and possible twins to a human reviewer.</li><li>Log every decision with its reason so you can audit it later.</li></ul></div></section><section class="block"><div class="wrap"><h2 id="s0">Start with the capture, not the model</h2><p>Most of the failures I note down start with the photo. Glare, a cropped edge or a dim room will cause more trouble than anything clever an attacker does.</p><p>Put guidance on the capture screen and allow a quick retake. A user who is told what went wrong usually fixes it in one more try.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Liveness and face match are separate questions</h2><p>Liveness asks whether a real person is in front of the camera right now. Face match asks whether that person looks like the portrait on the document.</p><p>A pass on one tells you nothing about the other, so record both results. Identical twins are a known weak spot for the match step, which is a good reason to keep a human in the loop.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Screening, review and where to look next</h2><p>Sanctions and PEP screening belongs in the same onboarding flow, so a clean document does not skip it. Very old documents and borderline scores should go to manual review rather than an automatic decision.</p><p>If you want to see how the document, liveness, match and screening steps fit together as an API or SDK, the provider's page is at <a href="https://faceonlive.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=03AlAmine" rel="noopener">https://faceonlive.com/?utm_source=github&amp;utm_medium=pages&amp;utm_campaign=03AlAmine</a> and is worth reading beside this list.</p></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Which problems should go to manual review?</summary><p>Send cases with very old documents, glare or cropped photos that survived a retake, poor lighting, or a face match that is close to your threshold. Possible identical twins also belong there.</p></details><details><summary>Is a face match enough on its own?</summary><p>No. The match only compares two images, so you also need liveness to confirm a real person is present, plus a check that the document itself is valid and readable.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/how-it-works/">How it works<span>the full workflow</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by 03AlAmine. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
